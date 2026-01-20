@@ -39,15 +39,17 @@ nav {
 
 main {
   display: flex;
-  flex-flow: row nowrap;
   background-color: white;
+  align-items: start;
   margin: 0 auto;
   flex: 1;
   width: 100%;
 }
 
 aside {
+  width: 380px;
   min-width: 380px;
+  align-self: stretch;
   border-right: 1px solid #000;
 
   ul {
