@@ -5,11 +5,7 @@ include('include/twig.php');
 $twig = init_twig();
 
 // Récupération de la variable $id sur l'URL
-$id = 0;
-if (isset($_GET['id'])) {     // Si la variable est présente sur l'URL
-  $valeur = $_GET['id'];      // On récupère sa valeur
-}
-$id = intval($valeur);        // On convertit la valeur en entier
+$id = (int)($_GET['id'] ?? 0);
 
 // Récupère les identifiants dans un fichier de configuration
 include('include/config.php');
