@@ -1,0 +1,17 @@
+{% extends 'base.twig' %}
+{% block aside %}
+	<ul>
+		{% for categorie in tableau_categories %}
+			{# Chaque lien permet de choisir une catégorie : On place l'id de la catégorie sur l'URL #}
+			<li>
+				<a href="fresques_par_categorie.php?id={{ categorie.id }}">{{ categorie.nom }}</a>
+			</li>
+		{% endfor %}
+	</ul>
+{% endblock aside %}
+
+{% block main %}
+	<div class="container">
+		<p>Sélectionnez une catégorie dans la liste de gauche.</p>
+	</div>
+{% endblock %}

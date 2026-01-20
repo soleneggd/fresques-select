@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Les fresques de mulhouse</title>
+		<link rel="stylesheet" href="css/style.css">
+	</head>
+
+	<body>
+		<nav>
+			<a href="index.php">Accueil</a>
+			<a href="categories.php">Catégories</a>
+			<a href="artistes.php">Artistes</a>
+			<a href="fresques.php">Fresques</a>
+		</nav>
+		<main>
+			<aside>
+				{% block aside %}{% endblock aside %}
+			</aside>
+			{% block main %}
+				<div class="container">
+					<h1>Les fresques murales de Mulhouse</h1>
+					<p>Explorer les fresques de Mulhouse à travers les différentes catégories et artistes.</p>
+					<img src="" alt="">
+				</div>
+
+			{% endblock %}
+		</main>
+	</body>
+
+</html>
