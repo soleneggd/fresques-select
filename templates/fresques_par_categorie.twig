@@ -3,10 +3,12 @@
 {% block main %}
 	<div class="container grid">
 		{% for fresque in tableau_fresques %}
-			<div class="card">
-				<img src="{{ fresque.photo }}" alt="{{ fresque.commentaire }}">
-				<p>{{ fresque.commentaire }}</p>
-			</div>
+			<a href="fresque_detail.php?id={{ fresque.id }}">
+				<div class="card">
+					<img src="{{ fresque.photo }}" alt="{{ fresque.commentaire }}">
+					<p>{{ fresque.commentaire }}</p>
+				</div>
+			</a>
 		{% endfor %}
 	</div>
 {% endblock %}
