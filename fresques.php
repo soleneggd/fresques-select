@@ -12,7 +12,10 @@ $pdo = new PDO('mysql:host=' . SERVER . ';dbname=' . BDD . ';charset=utf8', USER
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_WARNING);
 
 // Récupération des fresques - Ajoutez votre requête ici
-$tableau_fresques = [];
+$sql = 'SELECT * FROM fresques'; // Requête SQL
+$query = $pdo->prepare($sql);
+$query->execute();
+$tableau_fresques = $query->fetchAll(PDO::FETCH_ASSOC);
 
 // Lancement du moteur Twig avec les données
 echo $twig->render('fresques.twig', [

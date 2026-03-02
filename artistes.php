@@ -11,9 +11,12 @@ $pdo = new PDO('mysql:host=' . SERVER . ';dbname=' . BDD . ';charset=utf8', USER
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_WARNING);
 
 // Récupération des artistes - Ajoutez votre requête ici
-$tableau_artistes = [];
+$sql = 'SELECT * FROM artistes'; // Requête SQL
+$query = $pdo->prepare($sql);
+$query->execute();
+$tableau_artistes = $query->fetchAll(PDO::FETCH_OBJ);
 
 // Lancement du moteur Twig avec les données
 echo $twig->render('artistes.twig', [
-	'tableau_artistes' => $tableau_artistes
+  'tableau_artistes' => $tableau_artistes
 ]);
