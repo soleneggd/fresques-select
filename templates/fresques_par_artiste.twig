@@ -1,0 +1,12 @@
+{% extends 'artistes.twig' %}
+
+{% block main %}
+	<div class="container grid">
+		{% for fresque in tableau_fresques %}
+			<div class="card">
+				<img src="{{ fresque.photo }}" alt="{{ fresque.commentaire }}">
+				<p>{{ fresque.commentaire }}</p>
+			</div>
+		{% endfor %}
+	</div>
+{% endblock %}

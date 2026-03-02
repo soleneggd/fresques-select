@@ -1,6 +1,13 @@
 {% extends 'base.twig' %}
 {% block aside %}
-	<p>Liste des artistes à mettre ici.</p>
+	<ul>
+		{% for artiste in tableau_artistes %}
+			{# Chaque lien permet de choisir un artiste : On place l'id de l'artiste sur l'URL #}
+			<li>
+				<a href="fresques_par_artiste.php?id={{ artiste.id }}">{{ artiste.nom }}</a>
+			</li>
+		{% endfor %}
+	</ul>
 {% endblock aside %}
 
 {% block main %}
