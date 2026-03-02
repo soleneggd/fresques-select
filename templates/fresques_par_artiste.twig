@@ -1,0 +1,17 @@
+{% extends 'artistes.twig' %}
+
+{% block main %}
+	<div class="container">
+		<h2>{{ artiste.nom }}</h2>
+		<div class="grid">
+			{% for fresque in tableau_fresques %}
+				<a href="fresque_detail.php?id={{ fresque.id }}">
+					<div class="card">
+						<img src="{{ fresque.photo }}" alt="{{ fresque.commentaire }}">
+						<p>{{ fresque.commentaire }}</p>
+					</div>
+				</a>
+			{% endfor %}
+		</div>
+	</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.twig' %}
+{% block aside %}
+	<ul>
+		{% for annee in tableau_annees %}
+			{% if annee.annee_creation is not empty %}
+				<li>
+					{# Chaque lien permet de choisir une année : On place l'année sur l'URL #}
+					<a href="fresques_par_annee.php?annee={{ annee.annee_creation }}">{{ annee.annee_creation }}</a>
+				</li>
+			{% endif %}
+		{% endfor %}
+	</ul>
+{% endblock aside %}
+
+{% block main %}
+	<div class="container">
+		<p>Sélectionnez une année dans la liste de gauche.</p>
+	</div>
+{% endblock %}

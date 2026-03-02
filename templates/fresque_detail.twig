@@ -1,0 +1,28 @@
+{% extends 'base.twig' %}
+
+{% block main %}
+	<div class="container detail">
+		<h1>{{ tableau_fresque.commentaire }}</h1>
+		<div class="detail-content">
+			<img src="{{ tableau_fresque.photo }}" alt="{{ tableau_fresque.commentaire }}">
+			<div>
+				<p>Année de création :
+					{{ tableau_fresque.annee_creation }}</p>
+				<p>État de l'oeuvre :
+					{{ tableau_fresque.etat_oeuvre }}</p>
+				<p>Support :
+					{{ tableau_fresque.support }}</p>
+				<p>État du support :
+					{{ tableau_fresque.etat_support }}</p>
+				<a class="detail-link" href="fresques_par_artiste.php?id={{ tableau_fresque.idartiste }}">
+					<p class="border">Artiste :
+						{{ tableau_fresque.artiste }}</p>
+				</a>
+				<a class="detail-link" href="fresques_par_categorie.php?id={{ tableau_fresque.idcategorie }}">
+					<p class="border">Catégorie :
+						{{ tableau_fresque.categorie }}</p>
+				</a>
+			</div>
+		</div>
+	</div>
+{% endblock %}

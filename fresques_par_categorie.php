@@ -27,8 +27,16 @@ $query->bindValue(':id', $id, PDO::PARAM_INT);
 $query->execute();
 $tableau_fresques = $query->fetchAll(PDO::FETCH_ASSOC);
 
+// Récupération du nom de la catégorie pour l'affichage
+$sql = 'SELECT nom FROM categories WHERE id = :id'; // Requête SQL
+$query = $pdo->prepare($sql);
+$query->bindValue(':id', $id, PDO::PARAM_INT);
+$query->execute();
+$categorie = $query->fetch(PDO::FETCH_ASSOC);
+
 // Lancement du moteur Twig avec les données
 echo $twig->render('fresques_par_categorie.twig', [
   'tableau_categories' => $tableau_categories,
-  'tableau_fresques' => $tableau_fresques
+  'tableau_fresques' => $tableau_fresques,
+  'categorie' => $categorie
 ]);
